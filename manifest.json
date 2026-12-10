@@ -2,7 +2,7 @@
   "name": "갓효율 기록",
   "short_name": "갓효율 기록",
   "lang": "ko",
-  "start_url": "./",
+  "start_url": "./?open=1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",

@@ -8,25 +8,47 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
+<script>
+var APP="https://claude.ai/artifact/S6W3g3QfEXtudSTb1RpQEX";
+var installed=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true||/[?&]open=1/.test(location.search);
+if(installed){location.replace(APP)}
+</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:32px 28px;background:#fff;color:#14295e;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
-.brand{border-left:6px solid #14295e;padding:2px 0 2px 14px;margin-bottom:28px}
+.brand{border-left:6px solid #14295e;padding:2px 0 2px 14px;margin-bottom:24px}
 .brand small{display:block;font-size:13px;color:#5a6a92}
 .brand h1{margin:4px 0;font-size:36px;line-height:1.05;letter-spacing:-.03em}
-img{width:96px;height:96px;margin-bottom:24px}
-a.go{display:block;text-align:center;background:#14295e;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px;border-radius:14px}
-p{color:#5a6a92;font-size:14px;line-height:1.6;margin:16px 0 0}
+img.logo{width:96px;height:96px;margin-bottom:22px}
+.btn{display:block;width:100%;text-align:center;border:0;text-decoration:none;font-weight:700;font-size:17px;padding:16px;border-radius:14px;margin-top:12px;font-family:inherit;cursor:pointer}
+.pri{background:#14295e;color:#fff}
+.sec{background:#e4f6f5;color:#14295e}
+.how{margin-top:22px;background:#f3f6fc;border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.6}
+.how b{display:block;margin-bottom:6px}
+.how ol{margin:0;padding-left:20px}
+p.note{color:#5a6a92;font-size:13px;line-height:1.6;margin:16px 0 0}
 </style>
 </head>
 <body>
-<img src="icon-512.png" alt="">
+<img class="logo" src="icon-512.png" alt="">
 <div class="brand"><small>희영이가 모으는</small><h1>갓효율 기록</h1><small>보고 들은 것, 가지별로 차곡차곡</small></div>
-<a class="go" id="go" href="https://claude.ai/artifact/S6W3g3QfEXtudSTb1RpQEX">기록장 열기</a>
-<p id="msg">잠시 후 자동으로 열려요. 안 열리면 위 버튼을 눌러주세요.<br>기록은 Claude에 안전하게 저장돼 있어요.</p>
+<button class="btn pri" id="install" hidden>앱으로 설치하기</button>
+<a class="btn sec" href="https://claude.ai/artifact/S6W3g3QfEXtudSTb1RpQEX">기록장 바로 열기</a>
+<div class="how" id="how">
+  <b>폰 홈 화면에 아이콘 만들기</b>
+  <ol>
+    <li>이 화면에서 크롬 메뉴(⋮)를 누르세요.</li>
+    <li><b style="display:inline">앱 설치</b> 또는 <b style="display:inline">홈 화면에 추가</b>를 누르세요.</li>
+    <li>남색 '갓효율 기록' 아이콘이 생기면 끝이에요.</li>
+  </ol>
+</div>
+<p class="note">설치한 아이콘으로 열면 이 화면 없이 바로 기록장이 열려요.<br>예전에 만든 아이콘이 있으면 지우고 새로 설치해 주세요.</p>
 <script>
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
-setTimeout(function(){location.href=document.getElementById("go").href},700);
+var deferred=null,btn=document.getElementById("install");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;btn.hidden=false});
+btn.addEventListener("click",function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;btn.hidden=true})});
+window.addEventListener("appinstalled",function(){btn.hidden=true;document.getElementById("how").innerHTML="<b>설치됐어요!</b>홈 화면의 남색 '갓효율 기록' 아이콘을 눌러 열어보세요."});
 </script>
 </body>
 </html>
