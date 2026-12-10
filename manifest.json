@@ -21,7 +21,7 @@
       "purpose": "any"
     },
     {
-      "src": "clip5-512-maskable.png",
+      "src": "clip6-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
