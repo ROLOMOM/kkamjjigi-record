@@ -9,19 +9,19 @@
   "theme_color": "#0e1e42",
   "icons": [
     {
-      "src": "clip4-192.png",
+      "src": "clip5-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "clip4-512.png",
+      "src": "clip5-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "clip4-512-maskable.png",
+      "src": "clip5-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
